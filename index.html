@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Style Men's Salon Booking</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* Hide reCAPTCHA badge for cleaner UI */
+    .grecaptcha-badge {
+      visibility: hidden !important;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- SECTION: App Loader -->
+  <div id="appLoader">
+    <div class="loader-content">
+      <div class="loader-brand">RS</div>
+      <div class="loader-bar-container">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-text">Loading Experience...</div>
+    </div>
+  </div>
+
+  <!-- SECTION: App Shell -->
+  <div class="app-shell">
+    <!-- SECTION: Header -->
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark">RS</div>
+        <div class="brand-copy">
+          <span class="brand-title">Royal Style Men's Salon</span>
+          <span class="brand-sub">Men's grooming studio</span>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-link is-active" data-view="home">Home</button>
+        <button class="nav-link" data-view="services">Services</button>
+        <button class="nav-link" data-view="bookings">My Bookings</button>
+        <button class="nav-link vip-nav" data-view="vip">✨ VIP Customer</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="cartButton" aria-label="View cart">
+          <span class="icon-badge" id="cartCount">0</span>
+          <span class="icon-cart"></span>
+        </button>
+        <div class="signin-dropdown" id="signinDropdown">
+          <button class="btn btn-ghost" id="authButton">Sign in</button>
+          <div class="signin-menu" id="signinMenu" hidden>
+            <button class="signin-option" id="signinCustomer">
+              <span class="signin-icon">👤</span>
+              <div>
+                <div class="signin-title">Sign in as Customer</div>
+                <div class="signin-subtitle">Book services & manage appointments</div>
+              </div>
+            </button>
+            <button class="signin-option" id="signinAdmin">
+              <span class="signin-icon">🔐</span>
+              <div>
+                <div class="signin-title">Sign in as Admin</div>
+                <div class="signin-subtitle">Manage bookings & customers</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION: Main Content -->
+    <main class="app-main">
+      <!-- VIEW: Home -->
+      <section class="view view-home is-visible" id="view-home" aria-labelledby="home-heading">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Premium men's salon • Downtown</p>
+            <h1 id="home-heading">Book sharp cuts and clean shaves in minutes.</h1>
+            <p class="hero-text">
+              Choose your services, lock your perfect time slot, and walk in like a king.
+              No calls, no waiting line – just smooth, modern booking.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-view="services">Book a slot</button>
+              <button class="btn btn-outline" data-view="services">Browse services</button>
+            </div>
+            <dl class="hero-stats" aria-label="Salon highlights">
+              <div class="stat">
+                <dt>4.9</dt>
+                <dd>Average rating</dd>
+              </div>
+              <div class="stat">
+                <dt>15k+</dt>
+                <dd>Appointments booked</dd>
+              </div>
+              <div class="stat">
+                <dt>7 days</dt>
+                <dd>Open every day</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="hero-panel">
+            <h2 class="panel-title">Today's premium combos</h2>
+            <ul class="combo-list">
+              <li class="combo-card">
+                <div class="combo-main">
+                  <h3>Boardroom Ready</h3>
+                  <p>Classic cut + beard trim + quick style finish.</p>
+                </div>
+                <div class="combo-meta">
+                  <span class="price-tag">₹99</span>
+                  <span class="time-tag">30 min</span>
+                </div>
+              </li>
+              <li class="combo-card">
+                <div class="combo-main">
+                  <h3>Weekend Reset</h3>
+                  <p>Skin fade + hot towel shave + head massage.</p>
+                </div>
+                <div class="combo-meta">
+                  <span class="price-tag">₹199</span>
+                  <span class="time-tag">30 min</span>
+                </div>
+              </li>
+            </ul>
+            <div class="mini-steps" aria-label="How booking works">
+              <div class="step-item">
+                <span class="step-badge">1</span>
+                <span>Select services</span>
+              </div>
+              <div class="step-connector"></div>
+              <div class="step-item">
+                <span class="step-badge">2</span>
+                <span>Pick time slot</span>
+              </div>
+              <div class="step-connector"></div>
+              <div class="step-item">
+                <span class="step-badge">3</span>
+                <span>Confirm booking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Services -->
+      <section class="view" id="view-services" aria-labelledby="services-heading" hidden>
+        <header class="view-header">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2 id="services-heading">Choose your grooming services</h2>
+          </div>
+          <div class="view-header-actions">
+            <label class="chip-toggle">
+              <input type="checkbox" id="filterPopular" />
+              <span>Popular first</span>
+            </label>
+          </div>
+        </header>
+
+        <div class="layout-two-column">
+          <section class="services-list" aria-label="Available services">
+            <!-- Service cards will be injected by JS -->
+          </section>
+
+          <!-- SIDEBAR: Cart & slots -->
+          <aside class="cart-sidebar" aria-label="Selected services and slots">
+            <h3 class="sidebar-title">Your booking</h3>
+            <div id="cartEmptyState" class="empty-state">
+              <p>No services added yet.</p>
+              <p class="muted">Tap "Add to cart" on any service to start your booking.</p>
+            </div>
+            <ul id="cartItems" class="cart-items" aria-live="polite"></ul>
+
+            <div class="slot-picker" id="slotSection" hidden>
+              <h4>Choose a time slot</h4>
+              <div id="capacityWarning"><!-- Capacity warnings will be inserted here --></div>
+              <div class="slot-day" id="slotDayLabel">Today</div>
+              <div class="slot-grid" id="slotGrid"><!-- slots via JS --></div>
+            </div>
+
+            <div class="cart-summary" id="cartSummary" hidden>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summarySubtotal">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span>Estimated time</span>
+                <span id="summaryDuration">0 min</span>
+              </div>
+              <div class="summary-highlight">
+                <span>Total payable</span>
+                <span id="summaryTotal">₹0</span>
+              </div>
+              <button class="btn btn-primary btn-full" id="proceedToPayment" disabled>
+                Proceed to payment
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW: My Bookings -->
+      <section class="view" id="view-bookings" aria-labelledby="bookings-heading" hidden>
+        <header class="view-header">
+          <div>
+            <p class="eyebrow">Your visits</p>
+            <h2 id="bookings-heading">My bookings</h2>
+          </div>
+        </header>
+
+        <div id="bookingsEmpty" class="empty-state">
+          <p>No bookings yet.</p>
+          <p class="muted">Once you book and pay, your visits will show up here.</p>
+        </div>
+
+        <ul id="bookingsList" class="booking-timeline"></ul>
+      </section>
+
+      <!-- VIEW: VIP Customer -->
+      <section class="view" id="view-vip" aria-labelledby="vip-heading">
+        <header class="view-header">
+          <div>
+            <p class="eyebrow">✨ Exclusive Access</p>
+            <h2 id="vip-heading">VIP Customer Portal</h2>
+          </div>
+        </header>
+
+        <!-- VIP Hero Section -->
+        <div
+          style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.05)); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border: 2px solid rgba(255, 215, 0, 0.3);">
+          <h3 style="margin: 0 0 1rem 0; color: var(--color-text-main); font-size: 1.5rem;">👑 Welcome to VIP Experience
+          </h3>
+          <p style="margin: 0 0 1.5rem 0; color: var(--color-text-muted); line-height: 1.6;">
+            Experience premium grooming with exclusive benefits, priority booking, and personalized service. Our VIP
+            team is ready to serve you.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 8px;">
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⚡</div>
+              <div style="font-weight: 600; margin-bottom: 0.25rem;">Priority Booking</div>
+              <div style="font-size: 0.85rem; color: var(--color-text-soft);">Skip the queue</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 8px;">
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💎</div>
+              <div style="font-weight: 600; margin-bottom: 0.25rem;">Exclusive Services</div>
+              <div style="font-size: 0.85rem; color: var(--color-text-soft);">Premium treatments</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 8px;">
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🎁</div>
+              <div style="font-weight: 600; margin-bottom: 0.25rem;">Special Discounts</div>
+              <div style="font-size: 0.85rem; color: var(--color-text-soft);">Up to 20% off</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Request Callback Section -->
+        <div
+          style="background: var(--color-bg-elevated); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid var(--color-border-subtle);">
+          <h3 style="margin: 0 0 0.5rem 0; color: var(--color-text-main);">📞 Request a Callback</h3>
+          <p style="margin: 0 0 1.5rem 0; color: var(--color-text-muted);">
+            Our VIP concierge will call you back to discuss exclusive packages and personalized services.
+          </p>
+
+          <form id="vipCallbackForm">
+            <div style="display: grid; gap: 1rem;">
+              <div class="field-group">
+                <label for="vipName">Full Name</label>
+                <input type="text" id="vipName" required placeholder="Enter your full name"
+                  style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border-strong); border-radius: 8px; background: var(--color-bg); color: var(--color-text-main);">
+              </div>
+
+              <div class="field-group">
+                <label for="vipPhone">Phone Number</label>
+                <input type="tel" id="vipPhone" required placeholder="10-digit mobile number" pattern="[0-9]{10}"
+                  style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border-strong); border-radius: 8px; background: var(--color-bg); color: var(--color-text-main);">
+              </div>
+
+              <div class="field-group">
+                <label for="vipEmail">Email (Optional)</label>
+                <input type="email" id="vipEmail" placeholder="your.email@example.com"
+                  style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border-strong); border-radius: 8px; background: var(--color-bg); color: var(--color-text-main);">
+              </div>
+
+              <div class="field-group">
+                <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                  <input type="checkbox" id="vipHomeService" style="width: 18px; height: 18px;">
+                  <span style="font-weight: 500; color: var(--color-accent);">🏠 I'm interested in At-Home
+                    Services</span>
+                </label>
+              </div>
+
+              <div class="field-group">
+                <label for="vipPreferredTime">Preferred Callback Time</label>
+                <select id="vipPreferredTime"
+                  style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border-strong); border-radius: 8px; background: var(--color-bg); color: var(--color-text-main);">
+                  <option value="morning">Morning (10 AM - 12 PM)</option>
+                  <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                  <option value="evening" selected>Evening (4 PM - 7 PM)</option>
+                  <option value="anytime">Anytime</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="vipMessage">Message (Optional)</label>
+                <textarea id="vipMessage" rows="3"
+                  placeholder="Tell us about your grooming preferences or special requests..."
+                  style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border-strong); border-radius: 8px; background: var(--color-bg); color: var(--color-text-main); resize: vertical;"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                📞 Request Callback
+              </button>
+            </div>
+          </form>
+
+          <div id="vipCallbackSuccess"
+            style="display: none; background: rgba(76, 175, 80, 0.1); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(76, 175, 80, 0.3); margin-top: 1rem;">
+            <div style="font-size: 2rem; text-align: center; margin-bottom: 0.5rem;">✅</div>
+            <h4 style="margin: 0 0 0.5rem 0; text-align: center; color: #4CAF50;">Callback Request Submitted!</h4>
+            <p style="margin: 0; text-align: center; color: var(--color-text-muted);">
+              Our VIP concierge will call you within 24 hours. Thank you for choosing Kingsman Cuts!
+            </p>
+          </div>
+        </div>
+
+        <!-- Premium Features Showcase -->
+        <div style="margin-bottom: 2rem;">
+          <h3 style="margin: 0 0 1.5rem 0; color: var(--color-text-main);">✨ VIP Exclusive Features</h3>
+
+          <div style="display: grid; gap: 1.5rem;">
+            <!-- Feature 1 -->
+            <div
+              style="background: var(--color-bg-elevated); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--color-border-subtle);">
+              <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2.5rem; flex-shrink: 0;">👨‍💼</div>
+                <div>
+                  <h4 style="margin: 0 0 0.5rem 0; color: var(--color-text-main);">Personal Grooming Consultant</h4>
+                  <p style="margin: 0; color: var(--color-text-muted); line-height: 1.6;">
+                    Get a dedicated stylist who understands your preferences and maintains your grooming profile for
+                    consistent, personalized service every visit.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div
+              style="background: var(--color-bg-elevated); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--color-border-subtle);">
+              <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2.5rem; flex-shrink: 0;">🏆</div>
+                <div>
+                  <h4 style="margin: 0 0 0.5rem 0; color: var(--color-text-main);">Premium Product Line</h4>
+                  <p style="margin: 0; color: var(--color-text-muted); line-height: 1.6;">
+                    Access to exclusive grooming products from luxury brands like Baxter of California, American Crew
+                    Black Label, and Truefitt & Hill.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div
+              style="background: var(--color-bg-elevated); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--color-border-subtle);">
+              <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2.5rem; flex-shrink: 0;">🎯</div>
+                <div>
+                  <h4 style="margin: 0 0 0.5rem 0; color: var(--color-text-main);">Flexible Booking & Rescheduling</h4>
+                  <p style="margin: 0; color: var(--color-text-muted); line-height: 1.6;">
+                    Book anytime, reschedule up to 1 hour before your appointment, and enjoy priority slots during peak
+                    hours without any penalties.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div
+              style="background: var(--color-bg-elevated); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--color-border-subtle);">
+              <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2.5rem; flex-shrink: 0;">🎁</div>
+                <div>
+                  <h4 style="margin: 0 0 0.5rem 0; color: var(--color-text-main);">Monthly Rewards & Perks</h4>
+                  <p style="margin: 0; color: var(--color-text-muted); line-height: 1.6;">
+                    Earn double loyalty points, get birthday month specials, complimentary upgrades, and exclusive
+                    access to new services before general release.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div
+              style="background: var(--color-bg-elevated); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--color-border-subtle);">
+              <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2.5rem; flex-shrink: 0;">☕</div>
+                <div>
+                  <h4 style="margin: 0 0 0.5rem 0; color: var(--color-text-main);">VIP Lounge Access</h4>
+                  <p style="margin: 0; color: var(--color-text-muted); line-height: 1.6;">
+                    Relax in our exclusive VIP lounge with premium beverages, magazines, and comfortable seating while
+                    you wait for your appointment.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </section>
+
+      <!-- VIEW: Admin Dashboard -->
+      <section class="view" id="view-admin" aria-labelledby="admin-heading" hidden>
+        <header class="view-header">
+          <div>
+            <p class="eyebrow">Admin Portal</p>
+            <h2 id="admin-heading">Dashboard</h2>
+          </div>
+          <div class="view-header-actions">
+            <button class="btn btn-ghost" id="adminLogoutBtn" style="display: none;">Logout</button>
+          </div>
+        </header>
+
+        <!-- Admin Login Required -->
+        <div id="adminLoginRequired" class="empty-state" style="text-align: center; padding: 3rem;">
+          <h3>Admin Access Required</h3>
+          <p class="muted">Please login to access the admin dashboard</p>
+          <button class="btn btn-primary" id="showAdminLoginBtn" style="margin-top: 1rem;">Login as Admin</button>
+        </div>
+
+        <!-- Admin Dashboard Content (hidden until logged in) -->
+        <div id="adminDashboardContent" style="display: none;">
+          <!-- Loading State -->
+          <div id="adminLoadingState" style="display: none; text-align: center; padding: 3rem;">
+            <div
+              style="display: inline-block; width: 50px; height: 50px; border: 4px solid var(--color-border-subtle); border-top-color: var(--color-accent); border-radius: 50%; animation: spin 1s linear infinite;">
+            </div>
+            <p style="margin-top: 1rem; color: var(--color-text-muted);">Loading admin data...</p>
+          </div>
+
+          <!-- Error State -->
+          <div id="adminErrorState" style="display: none; text-align: center; padding: 3rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+            <h3 style="margin-bottom: 0.5rem;">Failed to Load Data</h3>
+            <p id="adminErrorMessage" class="muted"></p>
+            <button class="btn btn-primary" id="adminRetryBtn" style="margin-top: 1rem;">Retry</button>
+          </div>
+
+          <!-- Main Content -->
+          <div id="adminMainContent">
+            <!-- Header with Refresh -->
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <p style="color: var(--color-text-muted); font-size: 0.9rem; margin: 0;">Last updated: <span
+                    id="adminLastUpdated">Just now</span></p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <!-- Booking Toggle Button -->
+                <button id="bookingToggleBtn" class="btn" style="min-width: 140px; font-weight: 700;">
+                  <span id="bookingToggleText">LOADING...</span>
+                </button>
+
+                <label class="auto-refresh-toggle"
+                  style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.9rem;">
+                  <input type="checkbox" id="autoRefreshToggle" style="cursor: pointer;" />
+                  <span>Auto-refresh (60s)</span>
+                  <span id="autoRefreshStatus"
+                    style="font-size: 0.75rem; color: var(--color-text-soft); font-weight: 600;">OFF</span>
+                </label>
+                <button class="btn btn-ghost" id="adminRefreshBtn">
+                  <span style="margin-right: 0.5rem;">🔄</span> Refresh
+                </button>
+              </div>
+            </div>
+
+            <!-- VIP Callback Requests Section (Moved to Top) -->
+            <div class="admin-section" style="margin-bottom: 2rem;">
+              <h3
+                style="margin: 0 0 1rem; color: var(--color-text-main); display: flex; align-items: center; gap: 0.5rem;">
+                ✨ VIP Callback Requests
+                <span id="vipCallbackCount"
+                  style="background: var(--color-accent); color: white; font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 12px;">0</span>
+              </h3>
+
+              <div id="vipCallbackEmpty"
+                style="background: var(--color-bg-elevated); padding: 2rem; border-radius: 8px; text-align: center; border: 1px solid var(--color-border-subtle);">
+                <p style="margin: 0; color: var(--color-text-muted);">No VIP callback requests yet.</p>
+              </div>
+
+              <div id="vipCallbackList" style="display: grid; gap: 1rem;"></div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+              <div
+                style="background: var(--color-surface); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle); transition: transform 0.2s;">
+                <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Total Customers
+                </div>
+                <div style="font-size: 2rem; font-weight: 600; color: var(--color-accent);" id="totalCustomers">0</div>
+              </div>
+              <div
+                style="background: var(--color-surface); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle); transition: transform 0.2s;">
+                <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Total Bookings
+                </div>
+                <div style="font-size: 2rem; font-weight: 600; color: var(--color-success);" id="totalBookings">0</div>
+              </div>
+              <div
+                style="background: var(--color-surface); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle); transition: transform 0.2s;">
+                <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Today's Bookings
+                </div>
+                <div style="font-size: 2rem; font-weight: 600; color: var(--color-text-main);" id="todayBookings">0
+                </div>
+              </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div class="admin-section" style="margin-bottom: 2rem;">
+              <h3 style="margin: 0 0 1rem; color: var(--color-text-main);">Customers</h3>
+              <ul id="adminCustomersList" class="admin-list" style="list-style: none; padding: 0; margin: 0;"></ul>
+            </div>
+
+            <!-- Bookings Section -->
+            <div class="admin-section">
+              <h3 style="margin: 0 0 1rem; color: var(--color-text-main);">All Bookings</h3>
+
+              <!-- Search & Filters -->
+              <div class="admin-filters"
+                style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; padding: 1rem; background: var(--color-bg-soft); border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle);">
+                <input type="search" id="bookingSearch" placeholder="🔍 Search by phone number..."
+                  style="flex: 1; min-width: 200px; padding: 0.625rem 1rem; background: var(--color-bg-elevated); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); color: var(--color-text-main); font-size: 0.9rem;" />
+
+                <select id="dateFilter"
+                  style="padding: 0.625rem 1rem; background: var(--color-bg-elevated); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); color: var(--color-text-main); font-size: 0.9rem; cursor: pointer;">
+                  <option value="all">All Time</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                </select>
+
+                <div class="status-filters" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <button class="filter-btn active" data-status="all"
+                    style="padding: 0.625rem 1rem; background: var(--color-accent-soft); color: var(--color-accent); border: 1px solid var(--color-accent); border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">All</button>
+                  <button class="filter-btn" data-status="pending"
+                    style="padding: 0.625rem 1rem; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">Pending</button>
+                  <button class="filter-btn" data-status="confirmed"
+                    style="padding: 0.625rem 1rem; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">Confirmed</button>
+                  <button class="filter-btn" data-status="cancelled"
+                    style="padding: 0.625rem 1rem; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">Cancelled</button>
+                </div>
+
+                <button id="clearFilters" class="btn btn-ghost"
+                  style="padding: 0.5rem 1rem; font-size: 0.85rem;">Clear</button>
+              </div>
+
+              <ul id="adminBookingsList" class="admin-list" style="list-style: none; padding: 0; margin: 0;"></ul>
+            </div>
+
+
+
+            <!-- Analytics Section -->
+            <div class="admin-section" style="margin-top: 3rem;">
+              <h3 style="margin: 0 0 1.5rem; color: var(--color-text-main);">📊 Analytics</h3>
+
+              <!-- Period Selector -->
+              <div class="analytics-period"
+                style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                <button class="period-btn active" data-period="week"
+                  style="padding: 0.625rem 1.25rem; background: var(--color-accent-soft); color: var(--color-accent); border: 1px solid var(--color-accent); border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">This
+                  Week</button>
+                <button class="period-btn" data-period="month"
+                  style="padding: 0.625rem 1.25rem; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); font-size: 0.9rem; cursor: pointer; transition: all 0.2s;">This
+                  Month</button>
+                <button class="period-btn" data-period="year"
+                  style="padding: 0.625rem 1.25rem; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); font-size: 0.9rem; cursor: pointer; transition: all 0.2s;">This
+                  Year</button>
+              </div>
+
+              <!-- Stats Grid -->
+              <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div
+                  style="background: linear-gradient(135deg, rgba(255, 177, 86, 0.1), transparent); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid rgba(255, 177, 86, 0.2);">
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Total Revenue
+                  </div>
+                  <div style="font-size: 2rem; font-weight: 700; color: var(--color-accent);" id="analyticsRevenue">₹0
+                  </div>
+                </div>
+
+                <div
+                  style="background: var(--color-surface); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle);">
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Completed
+                    Bookings</div>
+                  <div style="font-size: 2rem; font-weight: 700; color: var(--color-success);" id="analyticsCompleted">0
+                  </div>
+                </div>
+
+                <div
+                  style="background: var(--color-surface); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle);">
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Cancellation
+                    Rate</div>
+                  <div style="font-size: 2rem; font-weight: 700; color: var(--color-danger);"
+                    id="analyticsCancellationRate">0%</div>
+                </div>
+              </div>
+
+              <!-- Popular Services & Peak Hours -->
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div
+                  style="background: var(--color-bg-soft); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle);">
+                  <h4 style="margin: 0 0 1rem; font-size: 1rem; color: var(--color-text-main);">Top Services</h4>
+                  <div id="analyticsServices" style="display: grid; gap: 0.75rem;">
+                    <p class="muted">Loading...</p>
+                  </div>
+                </div>
+
+                <div <div
+                  style="background: var(--color-bg-soft); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle);">
+                  <h4 style="margin: 0 0 1rem; font-size: 1rem; color: var(--color-text-main);">Peak Hours</h4>
+                  <div id="analyticsPeakHours" style="display: grid; gap: 0.75rem;">
+                    <p class="muted">Loading...</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Export Reports Section -->
+              <div
+                style="margin-top: 2.5rem; padding: 2rem; background: linear-gradient(135deg, rgba(255, 177, 86, 0.05), transparent); border-radius: var(--radius-lg); border: 1px solid rgba(255, 177, 86, 0.2);">
+                <h4 style="margin: 0 0 1.5rem; font-size: 1.1rem; color: var(--color-accent);">📥 Export Reports</h4>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                  <button class="btn btn-primary" id="exportBookingsBtn"
+                    style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>📊</span> Export Bookings (Excel)
+                  </button>
+                  <button class="btn btn-primary" id="exportAnalyticsBtn"
+                    style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>📄</span> Export Analytics (PDF)
+                  </button>
+                </div>
+                <p style="margin: 1rem 0 0; font-size: 0.85rem; color: var(--color-text-soft);">
+                  Download detailed reports for accounting and analysis
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECTION: Drawer – Cart & Payment -->
+    <section class="drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <header class="drawer-header">
+          <h2 id="drawerTitle">Complete your booking</h2>
+          <button class="icon-button" data-close-drawer>&times;</button>
+        </header>
+
+        <div class="drawer-body">
+          <!-- Tabs: Cart / Payment -->
+          <div class="drawer-tabs" role="tablist" aria-label="Booking steps">
+            <button class="tab is-active" role="tab" aria-selected="true" data-step="cart">1. Cart & slots</button>
+            <button class="tab" role="tab" aria-selected="false" data-step="payment">2. Payment</button>
+          </div>
+
+          <div class="drawer-content">
+            <!-- STEP: Cart -->
+            <section class="step step-cart is-visible" id="step-cart">
+              <h3>Your services</h3>
+              <ul id="drawerCartItems" class="cart-items"></ul>
+
+              <div class="slot-picker">
+                <h4>Choose a time slot</h4>
+                <div class="slot-day" id="drawerSlotDayLabel">Today</div>
+                <div class="slot-grid" id="drawerSlotGrid"></div>
+              </div>
+
+              <div class="cart-summary">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="drawerSubtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Estimated time</span>
+                  <span id="drawerDuration">0 min</span>
+                </div>
+                <div class="summary-highlight">
+                  <span>Total payable</span>
+                  <span id="drawerTotal">₹0</span>
+                </div>
+                <button class="btn btn-primary btn-full" id="goToPayment" disabled>
+                  Continue to payment
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP: Payment -->
+            <section class="step" id="step-payment">
+              <h3>Payment</h3>
+
+              <!-- AT-HOME SERVICE REMOVED -->
+
+              <form id="paymentForm" class="payment-form">
+                <!-- PAYMENT INFO - PAY AT SALON -->
+                <div
+                  style="background: rgba(76, 175, 80, 0.1); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(76, 175, 80, 0.3); margin-bottom: 1.5rem;">
+                  <p style="margin: 0 0 0.5rem 0; color: var(--color-text-main); font-weight: 600; font-size: 1rem;">
+                    💰 Payment at Salon
+                  </p>
+                  <p style="margin: 0; font-size: 0.9rem; color: var(--color-text-muted);">
+                    Pay when you arrive. We accept Cash, UPI, and Card.
+                  </p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="payNow">
+                  Confirm Booking
+                </button>
+              </form>
+
+              <div id="paymentSuccess" class="payment-success" hidden>
+                <h3>Booking confirmed</h3>
+                <p>Your booking has been added to "My Bookings".</p>
+                <button class="btn btn-outline btn-full" id="viewMyBookings">Go to My Bookings</button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Booking Details Modal -->
+    <section class="modal" id="bookingDetailsModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true">
+        <header class="modal-header">
+          <h2>Booking Details</h2>
+          <button class="icon-button" data-close-modal>&times;</button>
+        </header>
+        <div class="modal-body" id="bookingDetailsContent">
+          <!-- Dynamic content will be inserted here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Cancel Reason Modal -->
+    <section class="modal" id="cancelModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true">
+        <header class="modal-header">
+          <h2>Cancel Booking</h2>
+          <button class="icon-button" data-close-modal>&times;</button>
+        </header>
+        <div class="modal-body">
+          <p class="muted" style="margin-bottom: 1rem;">Please provide a reason for cancelling this booking:</p>
+          <textarea id="cancelReason" placeholder="Enter cancellation reason..." rows="4"
+            style="width: 100%; padding: 0.75rem; background: var(--color-bg-elevated); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); color: var(--color-text-main); font-family: inherit; font-size: 0.9rem; resize: vertical;"></textarea>
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; justify-content: flex-end;">
+            <button class="btn btn-ghost" data-close-modal>Cancel</button>
+            <button class="btn btn-primary" id="confirmCancelBtn" style="background: var(--color-danger);">Confirm
+              Cancellation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Customer Notes Modal -->
+    <section class="modal" id="customerNotesModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true">
+        <header class="modal-header">
+          <div>
+            <h2>Customer Notes</h2>
+            <p class="eyebrow" id="customerNotesName"></p>
+          </div>
+          <button class="icon-button" data-close-modal>&times;</button>
+        </header>
+        <div class="modal-body">
+          <!-- Customer Info -->
+          <div id="customerNotesInfo"
+            style="margin-bottom: 1.5rem; padding: 1rem; background: var(--color-bg-soft); border-radius: var(--radius-md);">
+          </div>
+
+          <!-- Add Note -->
+          <div class="add-note-section">
+            <h4>Add Note</h4>
+            <textarea id="customerNoteInput" placeholder="Enter note about this customer..." rows="3"></textarea>
+            <button class="btn btn-primary" id="saveCustomerNoteBtn">
+              Save Note
+            </button>
+          </div>
+
+          <!-- Notes List -->
+          <div class="notes-section">
+            <h4>Notes History</h4>
+            <div id="customerNotesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Auth Modal (SMS) -->
+    <section class="modal" id="authModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Secure sign in</p>
+            <h2 id="authTitle">Sign in with SMS</h2>
+          </div>
+          <button class="icon-button" data-close-modal>&times;</button>
+        </header>
+
+        <div class="modal-body">
+          <!-- reCAPTCHA Container (invisible) -->
+          <div id="recaptcha-container"></div>
+
+          <!-- Google Sign-In Button -->
+          <div class="auth-step is-visible" style="margin-bottom: 1.5rem;">
+            <button type="button" id="googleSignInButton" class="btn btn-secondary btn-full"
+              style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                  fill="#4285F4" />
+                <path
+                  d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"
+                  fill="#34A853" />
+                <path
+                  d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707 0-.593.102-1.17.282-1.709V4.958H.957C.347 6.173 0 7.548 0 9c0 1.452.348 2.827.957 4.042l3.007-2.335z"
+                  fill="#FBBC05" />
+                <path
+                  d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+                  fill="#EA4335" />
+              </svg>
+              Continue with Google
+            </button>
+          </div>
+
+          <!-- Divider -->
+          <div class="auth-step is-visible"
+            style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+            <div style="height: 1px; background: var(--color-border-subtle); flex: 1;"></div>
+            <span
+              style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Or
+              with phone</span>
+            <div style="height: 1px; background: var(--color-border-subtle); flex: 1;"></div>
+          </div>
+
+          <!-- STEP 1: Phone -->
+          <form id="phoneForm" class="auth-step auth-phone is-visible">
+            <div class="field-group">
+              <label for="phoneInput">Mobile number</label>
+              <div class="phone-input">
+                <span class="phone-prefix">+91</span>
+                <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit number"
+                  required />
+              </div>
+              <p class="muted tiny">We'll send a one-time code to verify you.</p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="sendCodeButton">Send code</button>
+          </form>
+
+          <!-- STEP 2: OTP -->
+          <form id="otpForm" class="auth-step auth-otp" hidden>
+            <p class="muted">Enter the 6-digit code we just sent to your phone.</p>
+            <div class="otp-inputs">
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="verifyCodeButton">Verify & continue</button>
+            <button type="button" class="btn btn-ghost btn-full" id="resendCodeButton">Resend code</button>
+            <p class="muted tiny">Enter the 6-digit code sent to your phone.</p>
+          </form>
+
+          <!-- STEP 3: Welcome -->
+          <div id="authSuccess" class="auth-step auth-success" hidden>
+            <h3>Welcome back</h3>
+            <p>You're now signed in. You can finish your booking and view "My Bookings".</p>
+            <button class="btn btn-primary btn-full" data-close-modal>Start booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Admin Login Modal -->
+    <section class="modal" id="adminModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Restricted Access</p>
+            <h2 id="adminLoginTitle">Admin Portal</h2>
+          </div>
+          <button class="icon-button" data-close-modal>&times;</button>
+        </header>
+
+        <div class="modal-body">
+          <!-- Admin Login Form -->
+          <form id="adminLoginForm" class="admin-login-step is-visible">
+            <div class="field-group">
+              <label for="adminUsername">Username</label>
+              <input id="adminUsername" type="text" placeholder="Enter username" required />
+            </div>
+            <div class="field-group">
+              <label for="adminPassword">Password</label>
+              <input id="adminPassword" type="password" placeholder="Enter password" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="adminLoginButton">Login</button>
+            <p class="muted tiny" style="margin-top: 1rem; text-align: center;">Default:
+              username=<strong>admin</strong>, password=<strong>password123</strong></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+  <script src="vip-admin.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
